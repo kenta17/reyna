@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Promociones — Jugos y Queques de Naranja</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="https://img.icons8.com/color/48/orange-juice.png" alt="logo"/>
+      <span>Jugos y<br><strong>Queques</strong><br><em>de Naranja</em></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html"><i class="fas fa-home"></i> Inicio</a></li>
+      <li><a href="productos.html"><i class="fas fa-store"></i> Productos</a></li>
+      <li><a href="promociones.html" class="active"><i class="fas fa-tags"></i> Promociones</a></li>
+      <li><a href="galeria.html"><i class="fas fa-images"></i> Galería</a></li>
+      <li><a href="contacto.html"><i class="fas fa-envelope"></i> Contacto</a></li>
+    </ul>
+    <div class="cart-icon" onclick="window.location.href='carrito.html'">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <h1><i class="fas fa-tags"></i> Promociones Especiales</h1>
+    <p>¡Ofertas irresistibles por tiempo limitado! 🔥</p>
+  </div>
+
+  <!-- CONTADOR REGRESIVO -->
+  <div style="text-align:center; padding: 25px; background: #fff3e0;">
+    <p style="font-size:1rem; color:#7a4000; font-weight:700;">⏰ Las ofertas terminan en:</p>
+    <div id="countdown" style="font-size:2.5rem; font-weight:900; color:#e07b00; letter-spacing:4px;">
+      00:00:00
+    </div>
+  </div>
+
+  <!-- BANNER PROMO -->
+  <div style="background: linear-gradient(135deg, #ff6600, #e03e00); color:white; text-align:center; padding: 15px; font-size:1.1rem; font-weight:800;">
+    🍊 COMPRA 2 QUEQUES Y LLÉVATE UN JUGO GRATIS — Válido solo hoy 🍊
+  </div>
+
+  <!-- PROMOCIONES GRID -->
+  <div class="promo-grid">
+
+    <div class="promo-card">
+      <!-- Jugo de naranja fresco en vaso -->
+      <img src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=300&q=80" alt="2x1 Jugos" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:12px;"/>
+      <h3>2x1 en Jugos</h3>
+      <p>Compra 2 jugos naturales y paga solo 1</p>
+      <div class="old-price">Bs. 30</div>
+      <div class="new-price">Bs. 15</div>
+      <button class="btn-add" onclick="addToCart('Promo 2x1 Jugos', 15)" style="margin-top:15px; width:100%;">
+        <i class="fas fa-cart-plus"></i> Agregar
+      </button>
+    </div>
+
+    <div class="promo-card">
+      <!-- Queque naranja glaseado -->
+      <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=300&q=80" alt="Queque Familiar" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:12px;"/>
+      <h3>Queque Familiar</h3>
+      <p>Queque grande + 2 jugos de regalo</p>
+      <div class="old-price">Bs. 95</div>
+      <div class="new-price">Bs. 65</div>
+      <button class="btn-add" onclick="addToCart('Promo Queque Familiar', 65)" style="margin-top:15px; width:100%;">
+        <i class="fas fa-cart-plus"></i> Agregar
+      </button>
+    </div>
+
+    <div class="promo-card">
+      <!-- Variedad de jugos de colores -->
+      <img src="https://images.unsplash.com/photo-1610970881699-44a5587cabec?w=300&q=80" alt="Combo Semana" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:12px;"/>
+      <h3>Combo Semana</h3>
+      <p>7 jugos surtidos para toda la semana</p>
+      <div class="old-price">Bs. 105</div>
+      <div class="new-price">Bs. 75</div>
+      <button class="btn-add" onclick="addToCart('Combo Semana 7 Jugos', 75)" style="margin-top:15px; width:100%;">
+        <i class="fas fa-cart-plus"></i> Agregar
+      </button>
+    </div>
+
+    <div class="promo-card">
+      <!-- Muffin y jugo en mesa de desayuno -->
+      <img src="https://images.unsplash.com/photo-1587668178277-295251f900ce?w=300&q=80" alt="Pack Desayuno" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:12px;"/>
+      <h3>Pack Desayuno</h3>
+      <p>Jugo 500ml + Muffin de Naranja fresco</p>
+      <div class="old-price">Bs. 32</div>
+      <div class="new-price">Bs. 22</div>
+      <button class="btn-add" onclick="addToCart('Pack Desayuno', 22)" style="margin-top:15px; width:100%;">
+        <i class="fas fa-cart-plus"></i> Agregar
+      </button>
+    </div>
+
+    <div class="promo-card">
+      <!-- Torta de cumpleaños decorada -->
+      <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=300&q=80" alt="Promo Cumpleaños" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:12px;"/>
+      <h3>Promo Cumpleaños</h3>
+      <p>Torta especial + 4 jugos para tu festejo</p>
+      <div class="old-price">Bs. 130</div>
+      <div class="new-price">Bs. 95</div>
+      <button class="btn-add" onclick="addToCart('Promo Cumpleaños', 95)" style="margin-top:15px; width:100%;">
+        <i class="fas fa-cart-plus"></i> Agregar
+      </button>
+    </div>
+
+    <div class="promo-card">
+      <!-- Mesa con jugos y postres surtidos -->
+      <img src="https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?w=300&q=80" alt="Pack Empresa" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:12px;"/>
+      <h3>Pack Empresa</h3>
+      <p>10 jugos y 2 queques para reuniones</p>
+      <div class="old-price">Bs. 220</div>
+      <div class="new-price">Bs. 160</div>
+      <button class="btn-add" onclick="addToCart('Pack Empresa', 160)" style="margin-top:15px; width:100%;">
+        <i class="fas fa-cart-plus"></i> Agregar
+      </button>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <img src="https://img.icons8.com/color/48/orange-juice.png" alt="logo"/>
+        <span>Jugos y Queques de Naranja</span>
+      </div>
+      <p>© 2024 Jugos y Queques de Naranja — Todos los derechos reservados</p>
+      <p><i class="fab fa-whatsapp"></i> Pedidos por WhatsApp: <strong>+591 62974443</strong></p>
+    </div>
+  </footer>
+
+  <script src="cart.js"></script>
+  <script>
+    // Contador regresivo - 24 horas desde medianoche
+    function updateCountdown() {
+      const now = new Date();
+      const endOfDay = new Date();
+      endOfDay.setHours(23, 59, 59, 0);
+      const diff = endOfDay - now;
+      const h = Math.floor(diff / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('countdown').textContent =
+        String(h).padStart(2,'0') + ':' +
+        String(m).padStart(2,'0') + ':' +
+        String(s).padStart(2,'0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>

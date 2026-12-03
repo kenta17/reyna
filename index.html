@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jugos y Queques de Naranja</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Pacifico&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="https://img.icons8.com/color/48/orange-juice.png" alt="logo"/>
+      <span>Jugos y<br><strong>Queques</strong><br><em>de Naranja</em></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active"><i class="fas fa-home"></i> Inicio</a></li>
+      <li><a href="productos.html"><i class="fas fa-store"></i> Productos</a></li>
+      <li><a href="promociones.html"><i class="fas fa-tags"></i> Promociones</a></li>
+      <li><a href="galeria.html"><i class="fas fa-images"></i> Galería</a></li>
+      <li><a href="contacto.html"><i class="fas fa-envelope"></i> Contacto</a></li>
+    </ul>
+    <div class="cart-icon" onclick="window.location.href='carrito.html'">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-left">
+      <!-- Jugo de naranja fresco exprimido -->
+      <img src="https://images.unsplash.com/photo-1543362906-acfc16c67564?w=300&q=80" alt="Jugo de naranja" class="hero-juice"/>
+    </div>
+    <div class="hero-center">
+      <h1 class="hero-title">Jugos y<br>Queques</h1>
+      <div class="hero-subtitle-banner">de Naranja ♡</div>
+      <p class="hero-slogan">¡Disfruta el sabor<br>de lo natural!</p>
+      <a href="productos.html" class="btn-comprar">
+        <i class="fas fa-shopping-cart"></i> Comprar Ahora &gt;
+      </a>
+    </div>
+    <div class="hero-right">
+      <!-- Queque / pastel de naranja glaseado -->
+      <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=400&q=80" alt="Queque de naranja" class="hero-cake"/>
+    </div>
+
+    <!-- Decoraciones flotantes -->
+    <div class="deco deco1">♡</div>
+    <div class="deco deco2">♡</div>
+    <div class="deco deco3">👑</div>
+  </section>
+
+  <!-- FEATURES BAR -->
+  <div class="features-bar">
+    <div class="feature">
+      <i class="fas fa-truck"></i>
+      <span>Envíos y entregas<br>a tu alcance</span>
+    </div>
+    <div class="feature-divider"></div>
+    <div class="feature">
+      <i class="fas fa-award"></i>
+      <span>Productos de<br>excelente calidad</span>
+    </div>
+    <div class="feature-divider"></div>
+    <div class="feature">
+      <i class="fas fa-shield-alt"></i>
+      <span>Compra segura</span>
+    </div>
+  </div>
+
+  <!-- PRODUCTOS DESTACADOS -->
+  <section class="section-products">
+    <h2 class="section-title">Nuestros Productos Estrella ⭐</h2>
+    <div class="products-grid">
+
+      <div class="product-card">
+        <!-- Vaso de jugo de naranja natural -->
+        <img src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=400&q=80" alt="Jugo Natural de Naranja"/>
+        <h3>Jugo Natural de Naranja</h3>
+        <p>500ml de puro jugo fresco recién exprimido</p>
+        <div class="price">Bs. 15</div>
+        <button class="btn-add" onclick="addToCart('Jugo Natural de Naranja', 15)">
+          <i class="fas fa-cart-plus"></i> Agregar
+        </button>
+      </div>
+
+      <div class="product-card featured">
+        <div class="badge">⭐ Popular</div>
+        <!-- Queque de naranja con glaseado -->
+        <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=400&q=80" alt="Queque de Naranja"/>
+        <h3>Queque de Naranja</h3>
+        <p>Esponjoso queque casero con glaseado de naranja</p>
+        <div class="price">Bs. 35</div>
+        <button class="btn-add" onclick="addToCart('Queque de Naranja', 35)">
+          <i class="fas fa-cart-plus"></i> Agregar
+        </button>
+      </div>
+
+      <div class="product-card">
+        <!-- Combo jugo + postre -->
+        <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=400&q=80" alt="Combo Jugo + Queque"
+          onerror="this.src='https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=400&q=80'"/>
+        <h3>Combo Jugo + Queque</h3>
+        <p>El combo perfecto para tu merienda</p>
+        <div class="price">Bs. 45</div>
+        <button class="btn-add" onclick="addToCart('Combo Jugo + Queque', 45)">
+          <i class="fas fa-cart-plus"></i> Agregar
+        </button>
+      </div>
+
+    </div>
+    <div style="text-align:center; margin-top:2rem;">
+      <a href="productos.html" class="btn-ver-mas">Ver todos los productos</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <img src="https://img.icons8.com/color/48/orange-juice.png" alt="logo"/>
+        <span>Jugos y Queques de Naranja</span>
+      </div>
+      <p>© 2024 Jugos y Queques de Naranja — Todos los derechos reservados</p>
+      <p><i class="fab fa-whatsapp"></i> Pedidos por WhatsApp: <strong>+591 62974443</strong></p>
+    </div>
+  </footer>
+
+  <script src="cart.js"></script>
+</body>
+</html>

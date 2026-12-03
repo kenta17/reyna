@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Productos — Jugos y Queques de Naranja</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    .filter-btn {
+      background: white;
+      border: 2px solid #f5a623;
+      color: #e07b00;
+      padding: 8px 22px;
+      border-radius: 25px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 0.9rem;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: #f5a623;
+      color: white;
+    }
+    .cat-title {
+      grid-column: 1 / -1;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #3d1c00;
+      border-left: 5px solid #f5a623;
+      padding-left: 14px;
+      margin: 20px 0 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="https://img.icons8.com/color/48/orange-juice.png" alt="logo"/>
+      <span>Jugos y<br><strong>Queques</strong><br><em>de Naranja</em></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html"><i class="fas fa-home"></i> Inicio</a></li>
+      <li><a href="productos.html" class="active"><i class="fas fa-store"></i> Productos</a></li>
+      <li><a href="promociones.html"><i class="fas fa-tags"></i> Promociones</a></li>
+      <li><a href="galeria.html"><i class="fas fa-images"></i> Galería</a></li>
+      <li><a href="contacto.html"><i class="fas fa-envelope"></i> Contacto</a></li>
+    </ul>
+    <div class="cart-icon" onclick="window.location.href='carrito.html'">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <h1><i class="fas fa-store"></i> Nuestros Productos</h1>
+    <p>Jugos naturales y postres artesanales hechos con amor 🍊</p>
+  </div>
+
+  <!-- FILTROS -->
+  <div style="text-align:center; padding: 25px 20px 10px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">🛒 Todos</button>
+    <button class="filter-btn" onclick="filterProducts('jugos', this)">🥤 Jugos</button>
+    <button class="filter-btn" onclick="filterProducts('queques', this)">🍰 Queques</button>
+    <button class="filter-btn" onclick="filterProducts('postres', this)">🍮 Postres</button>
+    <button class="filter-btn" onclick="filterProducts('combos', this)">🎁 Combos</button>
+  </div>
+
+  <!-- PRODUCTOS GRID -->
+  <section class="section-products">
+    <div class="products-grid" id="productsGrid">
+
+      <!-- ========== JUGOS ========== -->
+      <div class="cat-title" data-cat="jugos">🥤 Jugos Naturales</div>
+
+      <!-- Naranja -->
+      <div class="product-card" data-cat="jugos">
+        <img
+          src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=400&q=80"
+          alt="Jugo de Naranja"
+          onerror="this.src='https://images.unsplash.com/photo-1543362906-acfc16c67564?w=400&q=80'"/>
+        <h3>🍊 Jugo de Naranja</h3>
+        <p>Naranja fresca exprimida al momento, sin azúcar añadida · 500ml</p>
+        <div class="price">Bs. 15</div>
+        <button class="btn-add" onclick="addToCart('Jugo de Naranja 500ml', 15)">
+          <i class="fas fa-cart-plus"></i> Agregar
+        </button>
+      </div>
+
+      <!-- Papaya -->
+      <div class="product-card" data-cat="jugos">
+        <img
+          src="https://images.unsplash.com/photo-1517282009859-f000ec3b26fe?w=400&q=80"
+          alt="Jugo de Papaya"
+          onerror="this.src='https://images.unsplash.com/photo-1546171753-97d7676e4602?w=400&q=80'"/>
+        <h3>🍈 Jugo de Papaya</h3>
+        <p>Papaya madura licuada con un toque de limón · 500ml</p>
+        <div class="price">Bs. 16</div>
+        <button class="btn-add" onclick="addToCart('Jugo de Papaya 500ml', 16)">
+          <i class="fas fa-cart-plus"></i> Agregar
+        </button>
+      </div>
+
+      <!-- Limonada -->
+      <div class="product-card" data-cat="jugos">
+        <img
+          src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=80"
+          alt="Limonada Natural"
+          onerror="this.src='https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=400&q=80'"/>
+        <h3>🍋 Limonada Natural</h3>
+        <p>Limón fresco exprimido con agua y pizca de sal · 500ml</p>
+        <div class="price">Bs. 12</div>
+        <button class="btn-add" onclick="addToCart('Limonada Natural 500ml', 12)">
+          <i class="fas fa-cart-plus"></i> Agregar
+        </button>
+      </div>
+
+      <!-- Manzana -->
+      <div class="product-card" data-cat="jugos">
+        <img
+          src="https://images.unsplash.com/photo-1570913149827-d2ac84ab3f9a?w=400&q=80"
+          alt="Jugo de Manzana"
+          onerror="this.src='https://images.unsplash.com/photo-1546171753-97d7676e4602?w=400&q=80'"/>
+        <h3>🍎 Jugo de Manzana</h3>
+        <p>Manzana fresca licuada, dulce y muy refrescante · 500ml</p>
+        <div class="price">Bs. 15</div>
+        <button class="btn-add" onclick="addToCart('Jugo de Manzana 500ml', 15)">
+          <i class="fas fa-cart-plus"></i> Agregar
+        </button>
+      </div>
+
+      <!-- Piña -->
+      <div class="product-card" data-cat="jugos">
+        <img
+          src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=400&q=80"
+          alt="Jugo de Piña"
+          onerror="this.src='https://images.unsplash.com/photo-1543362906-acfc16c67564?w=400&q=80'"/>
+        <h3>🍍 Jugo de Piña</h3>
+        <p>Piña natural licuada, refrescante y digestiva · 500ml</p>
+        <div class="price">Bs. 15</div>
+        <button class="btn-add" onclick="addToCart('Jugo de Piña 500ml', 15)">
+          <i class="fas fa-cart-plus"></i> Agregar
+        </button>
+      </div>
+
+      <!-- Naranja 1 Litro -->
+      <div class="product-card featured" data-cat="jugos">
+        <div class="badge">🔥 Especial</div>
+        <img
+          src="https://images.unsplash.com/photo-1543362906-acfc16c67564?w=400&q=80"
+          alt="Jugo de Naranja 1 Litro"/>
+        <h3>🍊 Naranja Grande 1 Litro</h3>
+        <p>Un litro de puro jugo de naranja para toda la familia</p>
+        <div class="price">Bs. 25</div>
+        <button class="btn-add" onclick="addToCart('Jugo Naranja Grande 1L', 25)">
+          <i class="fas fa-cart-plus"></i> Agregar
+        </button>
+      </div>
+
+      <!-- ========== QUEQUES ========== -->
+      <div class="cat-title" data-cat="queques">🍰 Queques Artesanales</div>
+
+      <!-- Queque de Naranja — clásico -->
+      <div class="product-card featured" data-cat="queques">
+        <div class="badge">⭐ Popular</div>
+        <img
+          src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=400&q=80"
+          alt="Queque de Naranja"/>
+        <h3>🍊 Queque de Naranja</h3>
+        <p>Esponjoso con glaseado de naranja, receta casera artesanal</p>
+        <div class="price">Bs. 35</div>
+        <button class="btn-add" onclick="addToCart('Queque de Naranja', 35)">
+          <i class="fas fa-cart-plus"></i> Agregar
+        </button>
+      </div>
+
+
+
+      <!-- ========== POSTRES ========== -->
+      <div class="cat-title" data-cat="postres">🍮 Postres y Minis</div>
+
+      <!-- Muffin de Naranja -->
+      <div class="product-card" data-cat="postres">
+        <img
+          src="https://images.unsplash.com/photo-1587668178277-295251f900ce?w=400&q=80"
+          alt="Muffin de Naranja"/>
+        <h3>🧁 Muffin de Naranja</h3>
+        <p>Mini queque individual con chips de naranja confitada</p>
+        <div class="price">Bs. 12</div>
+        <button class="btn-add" onclick="addToCart('Muffin de Naranja', 12)">
+          <i class="fas fa-cart-plus"></i> Agregar
+        </button>
+      </div>
+
+      <!-- Brownie de Naranja-Choco -->
+      <div class="product-card" data-cat="postres">
+        <img
+          src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&q=80"
+          alt="Brownie Naranja-Choco"/>
+        <h3>🍫 Brownie Naranja-Choco</h3>
+        <p>Brownie húmedo con ralladura de naranja y chocolate amargo</p>
+        <div class="price">Bs. 14</div>
+        <button class="btn-add" onclick="addToCart('Brownie Naranja-Choco', 14)">
+          <i class="fas fa-cart-plus"></i> Agregar
+        </button>
+      </div>
+
+      <!-- Flan de Naranja -->
+      <div class="product-card" data-cat="postres">
+        <img
+          src="https://images.unsplash.com/photo-1488477181228-c2cc6b51f74e?w=400&q=80"
+          alt="Flan de Naranja"/>
+        <h3>🍮 Flan de Naranja</h3>
+        <p>Suave y cremoso flan casero con caramelo de naranja</p>
+        <div class="price">Bs. 18</div>
+        <button class="btn-add" onclick="addToCart('Flan de Naranja', 18)">
+          <i class="fas fa-cart-plus"></i> Agregar
+        </button>
+      </div>
+
+      <!-- Torta de Naranja con Crema -->
+      <div class="product-card featured" data-cat="postres">
+        <div class="badge">💫 Especial</div>
+        <img
+          src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&q=80"
+          alt="Torta con Crema"/>
+        <h3>🎂 Torta Naranja con Crema</h3>
+        <p>Húmeda torta rellena de crema de naranja y chantilly</p>
+        <div class="price">Bs. 55</div>
+        <button class="btn-add" onclick="addToCart('Torta Naranja con Crema', 55)">
+          <i class="fas fa-cart-plus"></i> Agregar
+        </button>
+      </div>
+
+      <!-- Galletas de Naranja -->
+      <div class="product-card" data-cat="postres">
+        <img
+          src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=400&q=80"
+          alt="Galletas de Naranja"/>
+        <h3>🍪 Galletas de Naranja</h3>
+        <p>Pack x6 galletas crujientes con ralladura de naranja</p>
+        <div class="price">Bs. 15</div>
+        <button class="btn-add" onclick="addToCart('Galletas de Naranja x6', 15)">
+          <i class="fas fa-cart-plus"></i> Agregar
+        </button>
+      </div>
+
+      <!-- ========== COMBOS ========== -->
+      <div class="cat-title" data-cat="combos">🎁 Combos y Packs</div>
+
+      <!-- Combo Básico -->
+      <div class="product-card" data-cat="combos">
+        <div class="badge">🎁 Combo</div>
+        <img
+          src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=80"
+          alt="Combo Básico"/>
+        <h3>Combo Básico</h3>
+        <p>Jugo Natural 500ml (a elegir) + Muffin de Naranja</p>
+        <div class="price">Bs. 24</div>
+        <button class="btn-add" onclick="addToCart('Combo Básico', 24)">
+          <i class="fas fa-cart-plus"></i> Agregar
+        </button>
+      </div>
+
+      <!-- Combo Desayuno -->
+      <div class="product-card" data-cat="combos">
+        <div class="badge">☀️ Mañana</div>
+        <img
+          src="https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?w=400&q=80"
+          alt="Combo Desayuno"/>
+        <h3>Combo Desayuno</h3>
+        <p>Jugo de Naranja 500ml + 2 Galletas + 1 Muffin</p>
+        <div class="price">Bs. 30</div>
+        <button class="btn-add" onclick="addToCart('Combo Desayuno', 30)">
+          <i class="fas fa-cart-plus"></i> Agregar
+        </button>
+      </div>
+
+      <!-- Combo Premium -->
+      <div class="product-card featured" data-cat="combos">
+        <div class="badge">🔥 Mejor valor</div>
+        <img
+          src="https://images.unsplash.com/photo-1543362906-acfc16c67564?w=400&q=80"
+          alt="Combo Premium"/>
+        <h3>Combo Premium</h3>
+        <p>Jugo 1L (a elegir) + Queque de Naranja entero</p>
+        <div class="price">Bs. 55</div>
+        <button class="btn-add" onclick="addToCart('Combo Premium', 55)">
+          <i class="fas fa-cart-plus"></i> Agregar
+        </button>
+      </div>
+
+      <!-- Combo Familiar -->
+      <div class="product-card" data-cat="combos">
+        <div class="badge">👨‍👩‍👧‍👦 Familia</div>
+        <img
+          src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=400&q=80"
+          alt="Combo Familiar"/>
+        <h3>Combo Familiar</h3>
+        <p>2 Jugos 1L (a elegir) + Queque Familiar Grande</p>
+        <div class="price">Bs. 110</div>
+        <button class="btn-add" onclick="addToCart('Combo Familiar', 110)">
+          <i class="fas fa-cart-plus"></i> Agregar
+        </button>
+      </div>
+
+      <!-- Combo Cumpleaños -->
+      <div class="product-card featured" data-cat="combos">
+        <div class="badge">🎉 Festejo</div>
+        <img
+          src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&q=80"
+          alt="Combo Cumpleaños"/>
+        <h3>Combo Cumpleaños</h3>
+        <p>Torta con crema + 4 jugos a elegir + 6 galletas</p>
+        <div class="price">Bs. 95</div>
+        <button class="btn-add" onclick="addToCart('Combo Cumpleaños', 95)">
+          <i class="fas fa-cart-plus"></i> Agregar
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <img src="https://img.icons8.com/color/48/orange-juice.png" alt="logo"/>
+        <span>Jugos y Queques de Naranja</span>
+      </div>
+      <p>© 2024 Jugos y Queques de Naranja — Todos los derechos reservados</p>
+      <p><i class="fab fa-whatsapp"></i> Pedidos por WhatsApp: <strong>+591 62974443</strong></p>
+    </div>
+  </footer>
+
+  <script src="cart.js"></script>
+  <script>
+    function filterProducts(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.product-card, .cat-title').forEach(el => {
+        if (cat === 'all') {
+          el.style.display = 'block';
+        } else if (el.classList.contains('cat-title')) {
+          el.style.display = el.dataset.cat === cat ? 'block' : 'none';
+        } else {
+          el.style.display = el.dataset.cat === cat ? 'block' : 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

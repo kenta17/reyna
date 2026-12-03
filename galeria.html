@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Galería — Jugos y Queques de Naranja</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    .gallery-section-title {
+      text-align: center;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #3d1c00;
+      padding: 30px 20px 5px;
+      border-bottom: 3px solid #f5a623;
+      max-width: 300px;
+      margin: 0 auto 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="https://img.icons8.com/color/48/orange-juice.png" alt="logo"/>
+      <span>Jugos y<br><strong>Queques</strong><br><em>de Naranja</em></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html"><i class="fas fa-home"></i> Inicio</a></li>
+      <li><a href="productos.html"><i class="fas fa-store"></i> Productos</a></li>
+      <li><a href="promociones.html"><i class="fas fa-tags"></i> Promociones</a></li>
+      <li><a href="galeria.html" class="active"><i class="fas fa-images"></i> Galería</a></li>
+      <li><a href="contacto.html"><i class="fas fa-envelope"></i> Contacto</a></li>
+    </ul>
+    <div class="cart-icon" onclick="window.location.href='carrito.html'">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <h1><i class="fas fa-images"></i> Galería</h1>
+    <p>Todo lo que preparamos con amor para ti 🍊❤️</p>
+  </div>
+
+  <!-- ===== JUGOS ===== -->
+  <div class="gallery-section-title">🥤 Nuestros Jugos</div>
+  <div class="gallery-grid">
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=500&q=85"
+           alt="Jugo de Naranja"
+           onerror="this.src='https://images.unsplash.com/photo-1543362906-acfc16c67564?w=500&q=85'"/>
+      <p>🍊 Jugo de Naranja Natural</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1517282009859-f000ec3b26fe?w=500&q=85"
+           alt="Jugo de Papaya"
+           onerror="this.src='https://images.unsplash.com/photo-1546171753-97d7676e4602?w=500&q=85'"/>
+      <p>🍈 Jugo de Papaya</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500&q=85"
+           alt="Limonada Natural"
+           onerror="this.src='https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=500&q=85'"/>
+      <p>🍋 Limonada Natural</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=500&q=85"
+           alt="Jugo de Frutilla"
+           onerror="this.src='https://images.unsplash.com/photo-1570913149827-d2ac84ab3f9a?w=500&q=85'"/>
+      <p>🍓 Jugo de Frutilla</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1546171753-97d7676e4602?w=500&q=85"
+           alt="Jugo de Mango"
+           onerror="this.src='https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=500&q=85'"/>
+      <p>🥭 Jugo de Mango</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=500&q=85"
+           alt="Jugo de Piña"
+           onerror="this.src='https://images.unsplash.com/photo-1543362906-acfc16c67564?w=500&q=85'"/>
+      <p>🍍 Jugo de Piña</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1610970881699-44a5587cabec?w=500&q=85"
+           alt="Jugo de Maracuyá"
+           onerror="this.src='https://images.unsplash.com/photo-1546171753-97d7676e4602?w=500&q=85'"/>
+      <p>💛 Jugo de Maracuyá</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=500&q=85"
+           alt="Jugo de Sandía"
+           onerror="this.src='https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=500&q=85'"/>
+      <p>🍉 Jugo de Sandía</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1521243210624-6a4b81e3f7f7?w=500&q=85"
+           alt="Jugo de Durazno"
+           onerror="this.src='https://images.unsplash.com/photo-1543362906-acfc16c67564?w=500&q=85'"/>
+      <p>🍑 Jugo de Durazno</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1543362906-acfc16c67564?w=500&q=85"
+           alt="Jugo de Toronja"/>
+      <p>🟡 Jugo de Toronja</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?w=500&q=85"
+           alt="Jugo Mix de Frutas"
+           onerror="this.src='https://images.unsplash.com/photo-1546171753-97d7676e4602?w=500&q=85'"/>
+      <p>🌈 Jugo Mix de Frutas</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1543362906-acfc16c67564?w=500&q=85"
+           alt="Jugo Naranja 1 Litro"/>
+      <p>🍊 Naranja 1 Litro Familiar</p>
+    </div>
+
+  </div>
+
+  <!-- ===== QUEQUES Y POSTRES ===== -->
+  <div class="gallery-section-title">🍰 Queques y Postres</div>
+  <div class="gallery-grid">
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=500&q=85"
+           alt="Queque de Naranja Glaseado"/>
+      <p>🍊 Queque de Naranja Glaseado</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1612198527565-294f887e1f74?w=500&q=85"
+           alt="Queque de Limón"
+           onerror="this.src='https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=500&q=85'"/>
+      <p>🍋 Queque de Limón</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500&q=85"
+           alt="Queque de Frutilla"/>
+      <p>🍓 Queque de Frutilla</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=500&q=85"
+           alt="Queque de Zanahoria"/>
+      <p>🥕 Queque de Zanahoria</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500&q=85"
+           alt="Queque de Chocolate"/>
+      <p>🍫 Queque de Chocolate</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=500&q=85"
+           alt="Queque de Vainilla"/>
+      <p>🤍 Queque de Vainilla</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1587668178277-295251f900ce?w=500&q=85"
+           alt="Muffins de Naranja"/>
+      <p>🧁 Muffins de Naranja</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1488477181228-c2cc6b51f74e?w=500&q=85"
+           alt="Flan de Naranja"/>
+      <p>🍮 Flan de Naranja</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500&q=85"
+           alt="Torta con Crema"/>
+      <p>🎂 Torta con Crema de Naranja</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500&q=85"
+           alt="Brownie Naranja-Choco"/>
+      <p>🍫 Brownie Naranja-Choco</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=500&q=85"
+           alt="Queque Familiar Grande"/>
+      <p>🏆 Queque Familiar Grande</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1488477181228-c2cc6b51f74e?w=500&q=85"
+           alt="Queque de Coco"/>
+      <p>🥥 Queque de Coco</p>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <img src="https://img.icons8.com/color/48/orange-juice.png" alt="logo"/>
+        <span>Jugos y Queques de Naranja</span>
+      </div>
+      <p>© 2024 Jugos y Queques de Naranja — Todos los derechos reservados</p>
+      <p><i class="fab fa-whatsapp"></i> Pedidos por WhatsApp: <strong>+591 62974443</strong></p>
+    </div>
+  </footer>
+
+  <script src="cart.js"></script>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox"
+       style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;
+              background:rgba(0,0,0,0.92);z-index:9999;align-items:center;
+              justify-content:center;cursor:zoom-out;flex-direction:column;gap:12px;"
+       onclick="this.style.display='none'">
+    <img id="lightbox-img" src="" alt=""
+         style="max-width:90%;max-height:82vh;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,0.6);"/>
+    <p id="lightbox-caption"
+       style="color:white;font-family:'Nunito',sans-serif;font-weight:700;font-size:1.05rem;
+              background:rgba(0,0,0,0.5);padding:8px 24px;border-radius:20px;">
+    </p>
+  </div>
+
+  <script>
+    document.querySelectorAll('.gallery-item img').forEach(img => {
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', e => {
+        e.stopPropagation();
+        const caption = img.closest('.gallery-item').querySelector('p').textContent;
+        document.getElementById('lightbox-img').src = img.src.replace('w=500', 'w=1200');
+        document.getElementById('lightbox-caption').textContent = caption;
+        const lb = document.getElementById('lightbox');
+        lb.style.display = 'flex';
+      });
+    });
+  </script>
+</body>
+</html>

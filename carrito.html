@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carrito — Jugos y Queques de Naranja</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="https://img.icons8.com/color/48/orange-juice.png" alt="logo"/>
+      <span>Jugos y<br><strong>Queques</strong><br><em>de Naranja</em></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html"><i class="fas fa-home"></i> Inicio</a></li>
+      <li><a href="productos.html"><i class="fas fa-store"></i> Productos</a></li>
+      <li><a href="promociones.html"><i class="fas fa-tags"></i> Promociones</a></li>
+      <li><a href="galeria.html"><i class="fas fa-images"></i> Galería</a></li>
+      <li><a href="contacto.html"><i class="fas fa-envelope"></i> Contacto</a></li>
+    </ul>
+    <div class="cart-icon" onclick="window.location.href='carrito.html'">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <h1><i class="fas fa-shopping-cart"></i> Mi Carrito</h1>
+    <p>Revisa tus productos antes de confirmar</p>
+  </div>
+
+  <!-- CONTENIDO DEL CARRITO -->
+  <div class="cart-container" id="cartContainer">
+    <!-- Se renderiza con JS -->
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <img src="https://img.icons8.com/color/48/orange-juice.png" alt="logo"/>
+        <span>Jugos y Queques de Naranja</span>
+      </div>
+      <p>© 2024 Jugos y Queques de Naranja — Todos los derechos reservados</p>
+      <p><i class="fab fa-whatsapp"></i> Pedidos por WhatsApp: <strong>+591 62974443</strong></p>
+    </div>
+  </footer>
+
+  <script src="cart.js"></script>
+  <script>
+    // Mapa de imágenes por nombre de producto
+    const IMGS = {
+      'Jugo de Naranja 500ml':          'https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=120&q=70',
+      'Jugo Natural de Naranja':        'https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=120&q=70',
+      'Jugo de Papaya 500ml':           'https://images.unsplash.com/photo-1517282009859-f000ec3b26fe?w=120&q=70',
+      'Limonada Natural 500ml':         'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=120&q=70',
+      'Jugo de Frutilla 500ml':         'https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=120&q=70',
+      'Jugo de Mango 500ml':            'https://images.unsplash.com/photo-1546171753-97d7676e4602?w=120&q=70',
+      'Jugo de Piña 500ml':             'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=120&q=70',
+      'Jugo de Maracuyá 500ml':         'https://images.unsplash.com/photo-1610970881699-44a5587cabec?w=120&q=70',
+      'Jugo de Sandía 500ml':           'https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=120&q=70',
+      'Jugo de Durazno 500ml':          'https://images.unsplash.com/photo-1521243210624-6a4b81e3f7f7?w=120&q=70',
+      'Jugo de Toronja 500ml':          'https://images.unsplash.com/photo-1543362906-acfc16c67564?w=120&q=70',
+      'Jugo Naranja Grande 1L':         'https://images.unsplash.com/photo-1543362906-acfc16c67564?w=120&q=70',
+      'Jugo Mix de Frutas 500ml':       'https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?w=120&q=70',
+      'Queque de Naranja':              'https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=120&q=70',
+      'Queque de Limón':                'https://images.unsplash.com/photo-1612198527565-294f887e1f74?w=120&q=70',
+      'Queque de Frutilla':             'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=120&q=70',
+      'Queque de Zanahoria':            'https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=120&q=70',
+      'Queque de Chocolate':            'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=120&q=70',
+      'Queque de Vainilla':             'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=120&q=70',
+      'Queque Marmoleado':              'https://images.unsplash.com/photo-1587668178277-295251f900ce?w=120&q=70',
+      'Queque Familiar Grande':         'https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=120&q=70',
+      'Queque de Coco':                 'https://images.unsplash.com/photo-1488477181228-c2cc6b51f74e?w=120&q=70',
+      'Muffin de Naranja':              'https://images.unsplash.com/photo-1587668178277-295251f900ce?w=120&q=70',
+      'Brownie Naranja-Choco':          'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=120&q=70',
+      'Flan de Naranja':                'https://images.unsplash.com/photo-1488477181228-c2cc6b51f74e?w=120&q=70',
+      'Torta Naranja con Crema':        'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=120&q=70',
+      'Cupcakes de Frutilla x3':        'https://images.unsplash.com/photo-1587668178277-295251f900ce?w=120&q=70',
+      'Galletas de Naranja x6':         'https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=120&q=70',
+      'Combo Básico':                   'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=120&q=70',
+      'Combo Desayuno':                 'https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?w=120&q=70',
+      'Combo Premium':                  'https://images.unsplash.com/photo-1543362906-acfc16c67564?w=120&q=70',
+      'Combo Familiar':                 'https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=120&q=70',
+      'Combo Cumpleaños':               'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=120&q=70',
+      'Combo Jugo + Queque':            'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=120&q=70',
+      default: 'https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=120&q=70'
+    };
+
+    function renderCart() {
+      const cart = getCart();
+      const container = document.getElementById('cartContainer');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="empty-cart" style="grid-column:1/-1;">
+            <i class="fas fa-shopping-cart"></i>
+            <p>Tu carrito está vacío</p>
+            <p style="margin-top:10px;"><a href="productos.html">Ver productos</a></p>
+          </div>`;
+        return;
+      }
+
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const delivery = subtotal >= 30 ? 0 : 10;
+      const total = subtotal + delivery;
+
+      let itemsHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <img src="${IMGS[item.name] || IMGS.default}" alt="${item.name}"/>
+          <div class="cart-item-info">
+            <h4>${item.name}</h4>
+            <span class="item-price">Bs. ${item.price} c/u</span>
+          </div>
+          <div class="cart-item-qty">
+            <button class="qty-btn" onclick="changeQty(${idx}, -1)">−</button>
+            <span class="qty-num">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+          </div>
+          <div style="font-weight:800; color:#3d1c00; min-width:60px; text-align:right;">
+            Bs. ${item.price * item.qty}
+          </div>
+          <button class="btn-remove" onclick="removeItem(${idx})" title="Eliminar">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="cart-items-section">
+          <h2><i class="fas fa-list"></i> Mis productos (${cart.length})</h2>
+          ${itemsHTML}
+          <div style="text-align:right; margin-top:15px;">
+            <button onclick="clearCartConfirm()" style="background:none; border:1px solid #e03e00; color:#e03e00; padding:8px 18px; border-radius:20px; cursor:pointer; font-family:'Nunito',sans-serif; font-weight:700;">
+              <i class="fas fa-trash"></i> Vaciar carrito
+            </button>
+          </div>
+        </div>
+        <div class="cart-summary">
+          <h2><i class="fas fa-receipt"></i> Resumen</h2>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span>Bs. ${subtotal}</span>
+          </div>
+          <div class="summary-row">
+            <span>Envío ${delivery === 0 ? '🎉 Gratis' : ''}</span>
+            <span>${delivery === 0 ? 'Bs. 0' : 'Bs. ' + delivery}</span>
+          </div>
+          ${delivery > 0 ? `<p style="font-size:0.8rem; color:#aaa; margin-top:-5px;">Envío gratis en pedidos mayores a Bs. 30</p>` : ''}
+          <div class="summary-row total">
+            <span>Total</span>
+            <span>Bs. ${total}</span>
+          </div>
+          <button class="btn-checkout" onclick="goToCheckout(${total})">
+            <i class="fas fa-lock"></i> Proceder al Pago
+          </button>
+          <a href="productos.html" style="display:block; text-align:center; margin-top:12px; color:#e07b00; font-weight:700; text-decoration:none;">
+            ← Seguir comprando
+          </a>
+        </div>
+      `;
+    }
+
+    function changeQty(idx, delta) {
+      const cart = getCart();
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart(cart);
+      renderCart();
+    }
+
+    function removeItem(idx) {
+      const cart = getCart();
+      cart.splice(idx, 1);
+      saveCart(cart);
+      renderCart();
+    }
+
+    function clearCartConfirm() {
+      if (confirm('¿Estás seguro de vaciar el carrito?')) {
+        localStorage.removeItem('cart');
+        updateCartCount();
+        renderCart();
+      }
+    }
+
+    function goToCheckout(total) {
+      // Abre la ventana de código de pago antes de pagar
+      const cart = getCart();
+      if (cart.length === 0) return;
+      const params = new URLSearchParams({ total });
+      window.open('pago.html?' + params.toString(), '_blank', 'width=600,height=700,scrollbars=yes');
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>

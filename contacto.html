@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contacto — Jugos y Queques de Naranja</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="https://img.icons8.com/color/48/orange-juice.png" alt="logo"/>
+      <span>Jugos y<br><strong>Queques</strong><br><em>de Naranja</em></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html"><i class="fas fa-home"></i> Inicio</a></li>
+      <li><a href="productos.html"><i class="fas fa-store"></i> Productos</a></li>
+      <li><a href="promociones.html"><i class="fas fa-tags"></i> Promociones</a></li>
+      <li><a href="galeria.html"><i class="fas fa-images"></i> Galería</a></li>
+      <li><a href="contacto.html" class="active"><i class="fas fa-envelope"></i> Contacto</a></li>
+    </ul>
+    <div class="cart-icon" onclick="window.location.href='carrito.html'">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <h1><i class="fas fa-envelope"></i> Contáctanos</h1>
+    <p>Estamos aquí para ayudarte 🍊</p>
+  </div>
+
+  <div class="contact-container">
+
+    <!-- WHATSAPP DIRECTO -->
+    <div class="contact-card" style="margin-bottom:20px; text-align:center;">
+      <h2>📱 Escríbenos directamente</h2>
+      <p style="color:#7a4000; margin:10px 0 20px;">La forma más rápida de hacer tu pedido es por WhatsApp</p>
+      <a href="https://wa.me/59162974443?text=Hola!%20Quiero%20hacer%20un%20pedido%20de%20Jugos%20y%20Queques%20de%20Naranja" target="_blank" class="whatsapp-btn">
+        <i class="fab fa-whatsapp" style="font-size:1.5rem;"></i>
+        Escribir por WhatsApp
+        <span style="font-size:0.9rem; opacity:0.9;">+591 62974443</span>
+      </a>
+    </div>
+
+    <!-- FORMULARIO -->
+    <div class="contact-card">
+      <h2><i class="fas fa-paper-plane"></i> Envíanos un mensaje</h2>
+
+      <div class="form-group">
+        <label for="nombre">Tu nombre</label>
+        <input type="text" id="nombre" placeholder="Ej: María García"/>
+      </div>
+
+      <div class="form-group">
+        <label for="telefono">Teléfono / WhatsApp</label>
+        <input type="tel" id="telefono" placeholder="Ej: 70000000"/>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" placeholder="tu@correo.com"/>
+      </div>
+
+      <div class="form-group">
+        <label for="asunto">Asunto</label>
+        <input type="text" id="asunto" placeholder="Ej: Pedido especial para evento"/>
+      </div>
+
+      <div class="form-group">
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" placeholder="Cuéntanos qué necesitas..."></textarea>
+      </div>
+
+      <button class="btn-submit" onclick="sendMessage()">
+        <i class="fas fa-paper-plane"></i> Enviar mensaje
+      </button>
+    </div>
+
+    <!-- INFO DE CONTACTO -->
+    <div class="contact-card" style="margin-top:20px;">
+      <h2><i class="fas fa-info-circle"></i> Información de contacto</h2>
+      <div style="display:flex; flex-direction:column; gap:15px; margin-top:15px;">
+        <div style="display:flex; align-items:center; gap:15px; color:#3d1c00;">
+          <i class="fab fa-whatsapp" style="font-size:1.8rem; color:#25D366; min-width:30px;"></i>
+          <div>
+            <strong>WhatsApp</strong><br>
+            <span style="color:#7a4000;">+591 62974443</span>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:15px; color:#3d1c00;">
+          <i class="fas fa-clock" style="font-size:1.8rem; color:#f5a623; min-width:30px;"></i>
+          <div>
+            <strong>Horario de atención</strong><br>
+            <span style="color:#7a4000;">Lunes a Sábado: 7:00 AM – 8:00 PM<br>Domingos: 8:00 AM – 2:00 PM</span>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:15px; color:#3d1c00;">
+          <i class="fas fa-truck" style="font-size:1.8rem; color:#f5a623; min-width:30px;"></i>
+          <div>
+            <strong>Entregas a domicilio</strong><br>
+            <span style="color:#7a4000;">Pedido mínimo para delivery: Bs. 30</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <img src="https://img.icons8.com/color/48/orange-juice.png" alt="logo"/>
+        <span>Jugos y Queques de Naranja</span>
+      </div>
+      <p>© 2024 Jugos y Queques de Naranja — Todos los derechos reservados</p>
+      <p><i class="fab fa-whatsapp"></i> Pedidos por WhatsApp: <strong>+591 62974443</strong></p>
+    </div>
+  </footer>
+
+  <script src="cart.js"></script>
+  <script>
+    function sendMessage() {
+      const nombre = document.getElementById('nombre').value.trim();
+      const telefono = document.getElementById('telefono').value.trim();
+      const asunto = document.getElementById('asunto').value.trim();
+      const mensaje = document.getElementById('mensaje').value.trim();
+
+      if (!nombre || !mensaje) {
+        alert('Por favor completa tu nombre y mensaje.');
+        return;
+      }
+
+      // Enviar por WhatsApp
+      const texto = encodeURIComponent(
+        `Hola! Soy ${nombre}.\n📞 Tel: ${telefono}\n📌 Asunto: ${asunto}\n\n${mensaje}`
+      );
+      window.open(`https://wa.me/59162974443?text=${texto}`, '_blank');
+    }
+  </script>
+</body>
+</html>
